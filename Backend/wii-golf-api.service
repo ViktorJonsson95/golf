@@ -1,0 +1,34 @@
+[Unit]
+Description=Wii Golf API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/golf-api
+ExecStart=/usr/bin/node src/index.js
+
+# Miljovariablerna laser vi ur .env-filen. EnvironmentFile forvantar sig
+# rader pa formen NYCKEL=varde, vilket .env redan ar.
+EnvironmentFile=/home/pi/golf-api/.env
+
+Restart=always
+RestartSec=5
+
+# Sakerhetssparrar. De kostar ingenting och begransar vad tjansten kan
+# gora om nagot skulle ga fel.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+# Tjansten laser bara - datafilen agas av Python-sidan. Loggen maste den
+# dock kunna skriva till.
+ReadWritePaths=/home/pi/golf-api
+ReadOnlyPaths=/home/pi/wii-golf-tracker
+
+StandardOutput=append:/home/pi/golf-api/api.log
+StandardError=append:/home/pi/golf-api/api.log
+
+[Install]
+WantedBy=multi-user.target

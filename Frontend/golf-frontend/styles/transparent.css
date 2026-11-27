@@ -1,0 +1,40 @@
+/* TEST: lite genomskinliga komponenter så att bakgrundsvideon syns igenom.
+   Ändra tillbaka: ta bort importen av den här filen i layout.tsx
+   (eller radera filen). Justera genomskinligheten med --glass nedan:
+   1 = helt täckande, 0 = helt genomskinlig. */
+:root {
+  --glass: 0.85;
+}
+
+.wii-panel,
+.wii-table,
+.wii-card,
+.wii-modal-content,
+.wii-tab-content,
+.wii-accordion,
+.wii-snackbar {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, var(--glass)) 90%,
+      rgba(189, 227, 255, var(--glass)) 100%);
+}
+
+.wii-table th {
+  background: rgba(234, 246, 255, var(--glass));
+}
+
+.wii-table tr:hover {
+  background: rgba(246, 251, 255, var(--glass));
+}
+
+.wii-navbar {
+  background: linear-gradient(90deg,
+      rgba(189, 227, 255, var(--glass)) 80%,
+      rgba(234, 246, 255, var(--glass)) 100%);
+}
+
+.podium-step {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, var(--glass)) 20%,
+      rgba(230, 244, 255, var(--glass)) 80%,
+      rgba(189, 227, 255, var(--glass)) 100%);
+}

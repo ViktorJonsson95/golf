@@ -1,0 +1,220 @@
+/* Blått Wii-tema, från spelarsidan: en genomskinlig blå platta med vita
+   rutor ovanpå. Det finns två sätt att använda det.
+
+   1. Knappen "Blue theme" i navbaren sätter data-theme="blue" på <html>.
+      Då tar reglerna längst ner i filen över de klasser sidorna redan
+      har (.wii-panel, .wii-hover, .wii-table, .podium, .wii-navbar), så att temat kan slås på
+      och av överallt utan att ändra i sidorna.
+
+   2. Klasserna nedan, satta direkt på element. Då gäller temat alltid,
+      oavsett knappen:
+
+     <div className="wii-glass ...">          blå platta
+       <h2 className="wii-glass-title">       vit rubrik på plattan
+       <div className="wii-tile ...">         vit ruta med tjock ram och hover
+
+   Reglerna ligger i Tailwinds components-layer. Då vinner Tailwind-klasser
+   i sidan (p-4, rounded-lg, w-[12vw] ...) över dem utan !, till skillnad
+   från CSS utanför ett layer, som vinner över allt i Tailwind. */
+
+@layer components {
+
+  /* Genomskinlig blå platta. Bakgrundsvideon syns suddigt igenom. */
+  .wii-glass {
+    background: linear-gradient(180deg,
+        rgba(0, 120, 215, 0.55) 0%,
+        rgba(0, 80, 180, 0.65) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 120, 215, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(6px);
+    padding: 2rem;
+  }
+
+  /* Blå text syns inte mot den blå plattan, så rubriker där blir vita */
+  .wii-glass-title {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-shadow: 0 1px 3px rgba(0, 40, 100, 0.5);
+  }
+
+  /* Vit ruta som tonar mot ljusblått, med tjock ram. Har samma hover som
+     .wii-btn, så den passar för allt som går att klicka på. */
+  .wii-tile {
+    background: linear-gradient(180deg, #fff 70%, #bde3ff 100%);
+    border: 5px solid #bde3ff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 120, 215, 0.10);
+    transition: box-shadow 0.2s, transform 0.1s;
+  }
+
+  .wii-tile:hover,
+  .wii-tile:focus-visible {
+    box-shadow: 0 6px 18px rgba(0, 120, 215, 0.18), 0 1.5px 0 #bde3ff inset;
+    transform: translateY(-2px) scale(1.03);
+    background: linear-gradient(180deg, #f8fcff 60%, #bde3ff 100%);
+  }
+}
+
+
+/* --- Temat via knappen i navbaren -------------------------------------
+   Gäller bara när <html> har data-theme="blue". Ligger utanför layer
+   med flit: då vinner reglerna över Tailwind-klasser i sidorna, som
+   text-[#0078d7] och border-4, utan att sidorna behöver ändras. */
+
+/* Panelerna blir den blå plattan */
+[data-theme="blue"] .wii-panel {
+  background: linear-gradient(180deg,
+      rgba(0, 120, 215, 0.55) 0%,
+      rgba(0, 80, 180, 0.65) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 120, 215, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  /* En sida kan sätta egen padding med --panel-padding på ett element
+     runt panelerna, t.ex. className="[--panel-padding:1rem]" */
+  padding: var(--panel-padding, 0.25rem);
+}
+
+/* Text som ligger direkt på plattan blir vit, annars syns den inte.
+   Text i rutor och tabeller behåller sin blå färg. Text som står på
+   plattan men längre ner i strukturen (t.ex. namnen under Mii:erna)
+   märks med .wii-panel-text. */
+[data-theme="blue"] .wii-panel> :is(h1, h2, h3, span),
+[data-theme="blue"] .wii-panel-text {
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 40, 100, 0.5);
+}
+
+/* --- Tabeller ---
+   Tabellen ligger direkt på den blå plattan, och varje rad blir en egen
+   vit ruta med ljusblå ram, som Mii:erna på spelarsidan. border-spacing
+   ger luften mellan raderna. */
+[data-theme="blue"] .wii-table {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  border-spacing: 0 6px;
+}
+
+/* Rubrikraden står på plattan, så den blir vit text i stället för en ruta */
+[data-theme="blue"] .wii-table th {
+  background: none;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 40, 100, 0.5);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* En rad kan inte ha egen ram eller rundning, så rutan byggs av cellerna:
+   alla får ram upptill och nertill, den första till vänster och den sista
+   till höger. Tjockleken är mindre än på Mii:erna, annars blir en lång
+   lista tung. */
+[data-theme="blue"] .wii-table td {
+  /* Ramen och luften mellan raderna gör annars varje rad högre än utan
+     temat, så cellerna får mindre padding på höjden */
+  /* padding-top: 0.5rem;
+  padding-bottom: 0.5rem; */
+  padding: 0.75rem;
+  background: linear-gradient(180deg, #fff 70%, #e6f4ff 100%);
+  border-top: 3px solid #bde3ff;
+  border-bottom: 3px solid #bde3ff;
+}
+
+[data-theme="blue"] .wii-table td:first-child {
+  border-left: 3px solid #bde3ff;
+  border-radius: 14px 0 0 14px;
+}
+
+[data-theme="blue"] .wii-table td:last-child {
+  border-right: 3px solid #bde3ff;
+  border-radius: 0 14px 14px 0;
+}
+
+/* En rad med bara en cell (t.ex. "No records yet.") rundas på båda sidor */
+[data-theme="blue"] .wii-table td:first-child:last-child {
+  border-radius: 14px;
+}
+
+/* Hover: raden blir ljusare och ramen Wii-blå, som en knapp man pekar på */
+[data-theme="blue"] .wii-table tr:hover {
+  background: none;
+}
+
+[data-theme="blue"] .wii-table tr:hover td {
+  background: linear-gradient(180deg, #f8fcff 60%, #bde3ff 100%);
+  border-color: #0078d7;
+}
+
+/* --- Podiet ---
+   Podiet får en egen blå platta bakom sig, och stegen blir vita rutor med
+   tjock ram. Medaljfärgerna på siffrorna är kvar. */
+[data-theme="blue"] .podium {
+  background: linear-gradient(180deg,
+      rgba(0, 120, 215, 0.55) 0%,
+      rgba(0, 80, 180, 0.65) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 120, 215, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+[data-theme="blue"] .podium-step {
+  background: linear-gradient(180deg, #fff 70%, #bde3ff 100%);
+  border: 5px solid #bde3ff;
+  border-bottom: none;
+}
+
+/* Stegen står kant i kant, så ramen mellan dem tas bort även här */
+[data-theme="blue"] .podium-2 .podium-step {
+  border-right: none;
+}
+
+[data-theme="blue"] .podium-3 .podium-step {
+  border-left: none;
+}
+
+/* Klickbara rader (banorna) blir vita rutor med tjock ram */
+[data-theme="blue"] .wii-hover {
+  background: linear-gradient(180deg, #fff 70%, #bde3ff 100%);
+  border: 5px solid #bde3ff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 120, 215, 0.10);
+}
+
+/* Regeln ovan laddas efter .wii-hover:hover i globals.css och skulle
+   annars ta över hoverns skugga och bakgrund */
+[data-theme="blue"] .wii-hover:hover,
+[data-theme="blue"] .wii-hover:focus-visible {
+  box-shadow: 0 6px 18px rgba(0, 120, 215, 0.18), 0 1.5px 0 #bde3ff inset;
+  background: linear-gradient(180deg, #f8fcff 60%, #bde3ff 100%);
+}
+
+/* --- Navbaren ---
+   Samma blå platta som panelerna, och knapparna (även temaknappen) blir
+   vita rutor med tjock ram, som raderna på banorna. Kitets egen hover
+   på .wii-btn gäller fortfarande. */
+[data-theme="blue"] .wii-navbar {
+  background: linear-gradient(180deg,
+      rgba(0, 120, 215, 0.55) 0%,
+      rgba(0, 80, 180, 0.65) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-top: none;
+  box-shadow: 0 4px 16px rgba(0, 120, 215, 0.15), inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+}
+
+[data-theme="blue"] .wii-navbar .wii-btn {
+  background: linear-gradient(180deg, #fff 70%, #bde3ff 100%);
+  border: 5px solid #bde3ff;
+  box-shadow: 0 4px 16px rgba(0, 120, 215, 0.10);
+}
+
+/* Regeln ovan skulle annars ta över kitets hover-bakgrund och -skugga */
+[data-theme="blue"] .wii-navbar .wii-btn:hover,
+[data-theme="blue"] .wii-navbar .wii-btn:focus-visible {
+  background: linear-gradient(180deg, #f8fcff 60%, #bde3ff 100%);
+  box-shadow: 0 6px 18px rgba(0, 120, 215, 0.18), 0 1.5px 0 #bde3ff inset;
+}

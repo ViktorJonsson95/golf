@@ -1,0 +1,152 @@
+/* Podium
+   Three steps of different heights with the winner in the middle, in the
+   same blue-and-white palette as the rest of the Wii theme. */
+
+.podium {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: 1rem;
+    /* Fills the box it is placed in and acts as a size container, so the
+       figures can be sized from the height that is left (cqh below) */
+    height: 100%;
+    container-type: size;
+    /* The winner's step is the tallest, so it decides how much height is
+       left for the figures */
+    --tallest-step: 160px;
+}
+
+.podium-place {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Without this, a long player name would stretch its column and make
+     the steps uneven */
+    min-width: 0;
+}
+
+.podium-figure {
+    width: 100%;
+    position: relative;
+    /* Keeps the figure above the step, so it reads as standing on it */
+    z-index: 1;
+}
+
+.podium-video {
+    display: block;
+    margin: 0 auto;
+    /* As wide as the column, but never taller than the height left above
+       the tallest step - otherwise the podium grows out of its box */
+    width: min(100%, calc(100cqh - 1rem - var(--tallest-step)));
+    aspect-ratio: 1;
+}
+
+/* Each clip has some empty transparent space below the feet. Moving the
+   video down by that amount puts the Mii on the step instead of floating
+   above it. The value comes from --feet, set per player in miis.ts.
+   translate percentages are relative to the video itself, and the video is
+   square, so a share of its width works directly. */
+.podium-figure .podium-video {
+    transform: translateY(var(--feet, 0%));
+}
+
+.podium-step {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.5rem;
+    background: linear-gradient(180deg, #fff 0%, #e6f4ff 60%, #bde3ff 100%);
+    border: 2px solid #bde3ff;
+    border-bottom: none;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 4px 16px rgba(0, 120, 215, 0.1), inset 0 2px 0 #fff;
+    color: #0078d7;
+    font-weight: 700;
+    min-height: 70px;
+}
+
+.podium-1 .podium-step {
+    min-height: var(--tallest-step);
+}
+
+.podium-2 .podium-step {
+    min-height: 110px;
+}
+
+.podium-3 .podium-step {
+    min-height: 70px;
+}
+
+/* The steps sit flush against each other, so the inner borders and the
+   corners facing the middle are removed */
+.podium-2 .podium-step {
+    border-right: none;
+    border-radius: 16px 0 0 6px;
+}
+
+.podium-3 .podium-step {
+    border-left: none;
+    border-radius: 0 16px 6px 0;
+}
+
+.podium-number {
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.podium-1 .podium-number {
+    color: #d4a017;
+}
+
+.podium-2 .podium-number {
+    color: #8a9aa6;
+}
+
+.podium-3 .podium-number {
+    color: #b87333;
+}
+
+.podium-name {
+    font-size: 0.95rem;
+    /* Long names are cut rather than allowed to break the layout */
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.podium-skill {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    .podium {
+        --tallest-step: 110px;
+    }
+
+    /* min-height, not height: the desktop rules above set min-height, which
+       would otherwise win over a smaller height */
+    .podium-1 .podium-step {
+        min-height: var(--tallest-step);
+    }
+
+    .podium-2 .podium-step {
+        min-height: 80px;
+    }
+
+    .podium-3 .podium-step {
+        min-height: 55px;
+    }
+
+    .podium-number {
+        font-size: 1.6rem;
+    }
+
+    .podium-name {
+        font-size: 0.8rem;
+    }
+}

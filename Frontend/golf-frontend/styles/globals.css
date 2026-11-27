@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Wii-typsnitt överallt. Knappar och fält ärver det från body via
+   Tailwinds grundstilar. */
+body {
+  font-family: 'WiiFont', 'Segoe UI', Arial, sans-serif;
+  padding: 0rem 1rem 1rem 1rem;
+}
+
+/* Wii-pekare överallt. Filen importeras efter wii-ui.css i layouten, så
+   de här reglerna vinner över kitets vanliga "cursor: pointer". */
+body {
+  cursor: url('/wii/cursor/wii-open.cur'), auto;
+}
+
+a,
+button,
+label,
+select,
+summary,
+[role="button"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="file"],
+.wii-btn,
+.wii-modal-close,
+.wii-checkbox-label,
+.wii-radio-label,
+.wii-switch,
+.wii-alert-close,
+.wii-tab,
+.wii-accordion-toggle,
+.wii-snackbar-close,
+.wii-file-label {
+  cursor: url('/wii/cursor/wii-pointer.cur'), pointer;
+}
+
+/* Bakgrundsvideon ligger fast bakom allt innehåll */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg video,
+.bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mörkare bakgrund bakom modaler än kitets nästan genomskinliga, så att
+   sidan bakom inte lyser igenom */
+.wii-modal {
+  background: rgba(0, 40, 80, 0.5);
+}
+
+/* Wii-panel: ramen (bakgrund, rundning, skugga) som .wii-table annars
+   ritar själv, flyttad till rutan som scrollar. Då hamnar scrollbaren
+   innanför ramen i stället för bredvid tabellen. Tabellen inuti blir
+   genomskinlig så att den inte ritar en egen ram ovanpå. */
+.wii-panel {
+  background: linear-gradient(180deg, #fff 70%, #bde3ff 100%);
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(0, 120, 215, 0.08);
+}
+
+.wii-panel .wii-table {
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin-bottom: 0;
+}
+
+/* Wii-scrollbar, ritad av komponenten WiiScroll. Den inbyggda scrollbaren
+   döljs, eftersom den alltid tar en egen remsa bredvid innehållet, och en
+   blank vit-till-blå "pill" i knapparnas stil läggs ovanpå innehållet. */
+.wii-scroll-viewport {
+  scrollbar-width: none;
+}
+
+.wii-scroll-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.wii-scroll-track {
+  position: absolute;
+  /* Ovanför tabellen, även dess rubrikrad */
+  z-index: 2;
+  background: rgba(189, 227, 255, 0.35);
+  border-radius: 999px;
+}
+
+/* 14px från kanterna, samma som INSET i WiiScroll.tsx */
+.wii-scroll-track-y {
+  top: 14px;
+  bottom: 14px;
+  right: 4px;
+  width: 10px;
+}
+
+.wii-scroll-track-x {
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 10px;
+}
+
+.wii-scroll-thumb {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #ffffff 0%, #bde3ff 60%, #8ccaf7 100%);
+  border: 2px solid #8ccaf7;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 80, 180, 0.2), inset 0 1px 0 #fff;
+  touch-action: none;
+  /* Flyttas med transform vid varje scroll. Eget lager gör att den kan
+     flyttas utan att resten av panelen ritas om. */
+  will-change: transform;
+}
+
+/* Storlek och position längs scrollriktningen sätts inline, så de här
+   nollställer bara den sidan av inset */
+.wii-scroll-track-y .wii-scroll-thumb {
+  bottom: auto;
+}
+
+.wii-scroll-track-x .wii-scroll-thumb {
+  right: auto;
+  background: linear-gradient(180deg, #ffffff 0%, #bde3ff 60%, #8ccaf7 100%);
+}
+
+.wii-scroll-thumb:hover {
+  border-color: #0078d7;
+}
+
+/* Samma hover som .wii-btn, för saker som inte är knappar: raderna på
+   banorna och Mii:erna på spelarsidan. Rör inte border, eftersom ramen
+   sätts på annat håll. */
+.wii-hover {
+  transition: box-shadow 0.2s, transform 0.1s;
+}
+
+.wii-hover:hover,
+.wii-hover:focus-visible {
+  box-shadow: 0 6px 18px rgba(0, 120, 215, 0.18), 0 1.5px 0 #bde3ff inset;
+  transform: translateY(-2px) scale(1.03);
+  background: linear-gradient(180deg, #f8fcff 60%, #bde3ff 100%);
+}

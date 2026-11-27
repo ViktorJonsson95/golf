@@ -1,0 +1,18 @@
+[Unit]
+Description=Wii Sports Resort save file push receiver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+ExecStart=/usr/bin/python3 /home/pi/wii-golf-tracker/wii_push_receiver.py
+
+Restart=always
+RestartSec=5
+
+StandardOutput=append:/home/pi/wii-golf-tracker/receiver.log
+StandardError=append:/home/pi/wii-golf-tracker/receiver.log
+
+[Install]
+WantedBy=multi-user.target
